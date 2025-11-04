@@ -1,0 +1,416 @@
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Proyecto de Vinculación con el Medio Anamnesis PRO+
+
+
+
+
+
+
+
+
+
+
+NOMBRES	: Carlos Correa / Luis Anacona
+CARRERA	: Ingeniería en Informática / Analista Programador
+ASIGNATURA : Proyecto Integrado PROFESOR	: Esteban Rojas FECHA	: 28-10-2025
+ 
+1	Índice
+ 
+1	Índice	1
+2	Introducción	3
+3	Necesidades de TI del negocio	4
+3.1	Descripción del caso	4
+3.2	Preguntas de Entrevista	5
+3.3	Buenas prácticas de la industria	6
+4	Tendencias de TI actuales aplicables al contexto de negocio	7
+4.1	Computación en la nube (Cloud Computing)	7
+4.2	Inteligencia Artificial (IA) y análisis predictivo:	7
+4.3	Bases de datos relacionales seguras (MySQL/MariaDB):	7
+4.4	Aplicaciones web progresivas (PWA):	7
+4.5	Ciberseguridad y cumplimiento normativo:	7
+4.6	Interoperabilidad y uso de APIs	7
+4.7	Visualización de datos y dashboards en tiempo real:	8
+5	Priorización de necesidades de TI, según su importancia y relevancia para el negocio	9
+5.1	Listado general de requerimientos	9
+5.2	Clasificación de requerimientos	10
+5.3	Priorización de requerimientos	11
+5.4	Relación entre Requerimientos y necesidades de negocio	12
+6	Historias de Usuarios	13
+6.1	Historia de Usuario 1 – Creación de ficha médica en terreno	13
+6.2	Historia de Usuario 2 – Visualización de ficha médica	13
+6.3	Historia de Usuario 3 – Gestión de usuarios y roles	14
+6.4	Historia de Usuario 4 – Generación de reportes administrativos	14
+6.5	Historia de Usuario 5 – Seguridad y autenticación	15
+6.6	Historia de Usuario 6 – Auditoría del sistema	15
+7	Metodologías de TI	16
+7.1	Alternativas	16
+7.2	Selección de metodología	17
+8	Seguridad TI	18
+8.1	Identificación de necesidades TI	18
+8.2	Impacto	20
+9	Reflexión Final	21
+
+ 
+2	Introducción
+El presente informe tiene por objetivo analizar las necesidades tecnológicas asociadas al sistema de comunicación y gestión médica en la red de urgencias de la Región de O’Higgins. Actualmente, los equipos de salud que participan en la atención de emergencias presentan dificultades para transmitir información clínica de manera segura y eficiente, lo que genera demoras en la atención y riesgos en el manejo de datos sensibles. A partir de esta problemática, se desarrolla un diagnóstico orientado a identificar los requerimientos funcionales y no funcionales del sistema propuesto, además de las buenas prácticas y tendencias tecnológicas aplicables al contexto sanitario regional. Este análisis busca sentar las bases para el diseño de una aplicación web moderna, segura y adaptable, que permita optimizar la comunicación entre paramédicos, técnicos en enfermería y doctores, cumpliendo con las normativas vigentes de protección de datos y fortaleciendo la calidad del servicio de salud.
+ 
+3	Necesidades de TI del negocio
+
+3.1	Descripción del caso
+
+En la actualidad, los equipos de emergencia del sistema público de salud en la Región de O’Higgins enfrentan un problema crítico: la comunicación entre paramédicos, técnicos en enfermería (TENS) y médicos se realiza a través de canales informales, como la aplicación Telegram. Este método, aunque es rápido, no cumple con la legislación chilena sobre protección de datos personales ni con las políticas institucionales de confidencialidad, exponiendo información sensible de pacientes.
+El flujo actual obliga a que los TENS recopilen los signos vitales y antecedentes del paciente durante el traslado, enviando posteriormente estos datos mediante mensajes de texto o imágenes a los enfermeros de turno, quienes preparan una ficha médica preliminar antes del ingreso del paciente. Este proceso, además de ser inseguro, puede generar errores de transcripción y pérdida de trazabilidad.
+Frente a este escenario, se plantea la necesidad de desarrollar un sistema web centralizado que permita digitalizar las fichas médicas, registrar datos en tiempo real, y facilitar la coordinación entre los distintos actores del proceso de atención prehospitalaria. El sistema debe garantizar la confidencialidad, disponibilidad y trazabilidad de la información, alineándose con las normativas nacionales de seguridad y ciberprotección de datos médicos.
+ 
+
+3.2	Preguntas de Entrevista
+Para comprender las necesidades reales del negocio y los requerimientos del sistema, se proponen las siguientes preguntas orientadas a los diferentes perfiles involucrados (administradores, doctores, TENS y paramédicos):
+¿Qué información considera más relevante al momento de recibir o enviar datos de un paciente en situación de emergencia?
+¿Cuáles son las principales dificultades que enfrentan actualmente al utilizar medios informales de comunicación?
+¿Cómo se podría mejorar la trazabilidad y seguridad de los datos médicos durante el proceso de atención?
+¿Qué tipo de dispositivos o entornos tecnológicos utilizan comúnmente en terreno (celular, tablet, computador)?
+¿Qué elementos visuales o de diseño facilitarían el registro rápido de información en situaciones de urgencia?
+¿Qué tipo de reportes o estadísticas serían útiles para la gestión del servicio?
+¿Cómo debería funcionar el sistema de roles y permisos para evitar accesos indebidos a la información?
+¿Qué tiempos de respuesta consideran aceptables para enviar y recibir información médica crítica?
+¿Qué medidas de respaldo o contingencia deberían implementarse ante una falla del sistema o pérdida de conexión?
+¿Qué expectativas tienen respecto a la usabilidad y capacitación para utilizar una nueva herramienta digital?
+ 
+
+3.3	Buenas prácticas de la industria
+En la implementación del sistema propuesto se consideran las siguientes buenas prácticas reconocidas por la industria tecnológica y el ámbito sanitario:
+Seguridad y cumplimiento normativo: Aplicación de la Ley 19.628 sobre Protección de Datos Personales y la Ley Marco de Ciberseguridad 21.663, asegurando confidencialidad y acceso controlado.
+Desarrollo seguro: Uso de protocolos HTTPS, cifrado de contraseñas y autenticación basada en tokens o roles de usuario.
+Diseño centrado en el usuario (UX/UI): Interfaz intuitiva, accesible y responsive, pensada para entornos de alta exigencia como ambulancias o salas de urgencia.
+Trazabilidad y auditoría: Registro completo de acciones realizadas por cada usuario dentro del sistema.
+Interoperabilidad: Posibilidad de integrarse con otros sistemas hospitalarios mediante APIs estandarizadas.
+Gestión de versiones y control de calidad: Aplicación de metodologías ágiles y control de versiones con herramientas como Git.
+Respaldos y recuperación ante fallos: Estrategia de copias automáticas y redundancia de datos en entornos seguros.
+Documentación y capacitación: Elaboración de manuales técnicos y guías para el uso correcto del sistema por parte del personal médico.
+ 
+
+
+4	Tendencias de TI actuales aplicables al contexto de negocio
+En los últimos años, el sector salud ha experimentado una fuerte transformación digital impulsada por tecnologías emergentes que permiten optimizar procesos, mejorar la atención al paciente y garantizar una mayor seguridad de la información. En el contexto regional de O’Higgins, donde la conectividad y la interoperabilidad entre servicios médicos son desafíos constantes, resulta fundamental incorporar tendencias tecnológicas que aumenten la eficiencia del sistema y aseguren la trazabilidad de los datos clínicos.
+Entre las principales tendencias de TI aplicables al proyecto destacan las siguientes:
+4.1	Computación en la nube (Cloud Computing):
+Permite almacenar y acceder a los datos médicos desde cualquier lugar con conexión segura a Internet. Esta tecnología facilita la continuidad operativa entre hospitales, postas rurales y ambulancias, además de asegurar respaldo automático de información crítica. El uso de servicios en la nube también reduce costos en infraestructura local y mejora la escalabilidad del sistema.
+4.2	Inteligencia Artificial (IA) y análisis predictivo:
+La IA puede contribuir al análisis de signos vitales, identificación de patrones en fichas médicas y generación de alertas tempranas sobre posibles complicaciones. A mediano plazo, la implementación de algoritmos de IA permitiría sugerir decisiones clínicas basadas en datos históricos, fortaleciendo la toma de decisiones de los profesionales de salud.
+4.3	Bases de datos relacionales seguras (MySQL/MariaDB):
+Estas tecnologías permiten estructurar grandes volúmenes de información de manera ordenada y confiable. En el caso del sistema propuesto, su implementación facilitaría la gestión de fichas médicas, usuarios y registros de auditoría con altos estándares de integridad y consistencia.
+4.4	Aplicaciones web progresivas (PWA):
+Esta tendencia permite que la aplicación funcione tanto en navegadores como en dispositivos móviles, incluso sin conexión permanente. Para los equipos de emergencia en terreno, esta funcionalidad es clave, ya que garantiza acceso continuo a los registros clínicos, aunque exista baja conectividad.
+4.5	Ciberseguridad y cumplimiento normativo:
+Las amenazas informáticas en entornos de salud son cada vez más frecuentes, por lo que se requiere implementar cifrado de datos, autenticación multifactor y auditoría de accesos. Estas medidas se alinean con la Ley Marco de Ciberseguridad 21.663 y las normas técnicas de seguridad de la información promulgadas en 2023 (Decreto N°7).
+4.6	Interoperabilidad y uso de APIs:
+La posibilidad de conectar la aplicación con otros sistemas hospitalarios, laboratorios o servicios de urgencia regionales mediante APIs estandarizadas (por ejemplo, FHIR o REST) permitiría crear un ecosistema digital integrado y coordinado.
+ 
+4.7	Visualización de datos y dashboards en tiempo real:
+Mediante el uso de bibliotecas gráficas modernas, el sistema puede mostrar métricas como fichas activas, tiempos de respuesta y estadísticas por centro de salud. Esto apoya la gestión administrativa y mejora la toma de decisiones operativas.
+En conjunto, estas tendencias tecnológicas no solo modernizan el proceso de atención de urgencias, sino que también fortalecen la equidad en el acceso a servicios médicos de calidad, optimizando el uso de recursos humanos y tecnológicos en la región. Su implementación permitirá avanzar hacia un sistema de salud digital, seguro y orientado al bienestar de los pacientes.
+ 
+5	Priorización	de	necesidades	de	TI,	según	su	importancia	y relevancia para el negocio
+5.1	Listado general de requerimientos
+En base al levantamiento de necesidades y la problemática planteada, se identifican los siguientes requerimientos que deberá cumplir el sistema web propuesto para mejorar la gestión de información médica en la red de urgencias:
+•	Gestión de usuarios y roles: permitir la creación, edición y desactivación de cuentas con diferentes niveles de acceso (administrador, doctor, TENS, paramédico).
+•	Autenticación segura: sistema de inicio de sesión con control de identidad, uso de contraseñas cifradas y sesiones con expiración.
+•	Registro de fichas médicas: posibilidad de crear fichas en tiempo real con datos del paciente, signos vitales, diagnósticos y observaciones clínicas.
+•	Edición y actualización de fichas: permitir que los profesionales de salud modifiquen o agreguen información según la evolución del paciente.
+•	Visualización y búsqueda de fichas: sistema de búsqueda por RUT, nombre u otros parámetros.
+•	Descarga o impresión de fichas en formato PDF: facilitar la documentación clínica para respaldo o derivación.
+•	Sistema de trazabilidad y auditoría: registrar todas las acciones realizadas por los usuarios en el sistema, con fecha y hora.
+•	Dashboard administrativo: visualización de estadísticas en tiempo real sobre pacientes atendidos, fichas activas y rendimiento del sistema.
+•	Gestión de reportes y métricas: generación de informes sobre actividad médica y desempeño operativo.
+•	Respaldo y recuperación de datos: copias automáticas y medidas de recuperación ante fallas.
+•	Accesibilidad y diseño responsive: interfaz funcional en computadores, tablets y teléfonos móviles.
+•	Interoperabilidad: capacidad de conexión con otros sistemas hospitalarios regionales a través de APIs.
+•	Capacitación y documentación: manuales de usuario y guías técnicas para facilitar la adopción del sistema.
+ 
+
+5.2	Clasificación de requerimientos
+A continuación, se clasifican los requerimientos entre funcionales y no funcionales:
+
+
+TIPO DE
+REQUERIMIENTO	EJEMPLO	IMPORTANCIA	DESCRIPCION
+
+
+FUNCIONAL	
+Registro y edición de fichas médicas	
+
+ALTA	Permite digitalizar la información del paciente y reemplazar los métodos manuales o
+informales.
+
+FUNCIONAL	Sistema de autenticación y control de roles	
+MUY ALTA	Asegura el acceso autorizado y segmentado según el
+perfil del usuario.
+FUNCIONAL	Dashboard y reportes administrativos	MEDIA	Facilita la toma de
+decisiones y la gestión operativa.
+FUNCIONAL	Generación de PDF y exportación de fichas	MEDIA	Permite respaldo físico o derivación de
+pacientes.
+
+NO FUNCIONAL	Seguridad y cifrado de datos	
+MUY ALTA	Cumple con las normativas nacionales y evita
+filtraciones
+
+NO FUNCIONAL	Disponibilidad y rendimiento	
+ALTA	El sistema debe operar 24/7 con mínima latencia.
+NO FUNCIONAL	Diseño responsive y accesible	ALTA	Asegura usabilidad desde distintos
+dispositivos.
+
+NO FUNCIONAL	Escalabilidad y mantenimiento	
+MEDIA	Permite crecer y adaptarse a futuras necesidades
+regionales.
+
+Los requerimientos funcionales se enfocan en las operaciones concretas del sistema, mientras que los no funcionales determinan la calidad, rendimiento y cumplimiento normativo. Ambos tipos son indispensables para el éxito del proyecto.
+ 
+5.3	Priorización de requerimientos
+La priorización se realizó considerando el impacto directo de cada requerimiento en la seguridad, eficiencia y calidad del servicio de salud. Se utiliza una escala de 1 a 4, donde 1 representa prioridad muy alta y 4 prioridad baja.
+
+
+REQUERIMIENTO	TIPO	PRIORIDAD (1-4)	JUSTIFICACION
+Sistema de autenticación y control de roles	
+FUNCIONAL	
+1	Garantiza la seguridad de acceso y la confidencialidad
+de datos médicos.
+Registro y gestión de fichas médicas	
+FUNCIONAL	
+1	Es el núcleo del sistema, reemplaza el método actual
+informal.
+Seguridad y cifrado de datos	NO FUNCIONAL	1	Cumple con las leyes
+de protección de datos personales.
+Respaldo y recuperación de
+información	NO FUNCIONAL	2	Evita pérdida de datos ante fallas
+técnicas.
+Dashboard
+administrativo y reportes	FUNCIONAL	2	Mejora la gestión de
+recursos y el control de atención.
+Diseño responsive y accesible	
+NO FUNCIONAL	
+2	Facilita la operación en distintos dispositivos y
+entornos.
+nteroperabilidad con sistemas externos	
+FUNCIONAL	
+3	Fortalece la
+integración regional a futuro.
+Documentación y capacitación	NO FUNCIONAL	3	Apoya la adopción del sistema por parte
+del personal.
+Escalabilidad y mantenimiento	NO FUNCIONAL	4	Permite futuras mejoras sin afectar
+la operación actual.
+
+La priorización permite enfocar los esfuerzos iniciales en la seguridad, autenticación y digitalización de fichas, los pilares esenciales del sistema.
+ 
+
+5.4	Relación entre Requerimientos y necesidades de negocio
+La siguiente tabla muestra cómo cada requerimiento responde a una necesidad real del sistema de salud regional:
+
+
+NECESIDAD DEL NEGOCIO	REQUERIMIENTO
+ASOCIADO	OBJETIVO DEL PROYECTO
+Comunicación segura entre profesionales	Autenticación y cifrado de datos	Evitar vulneraciones y filtraciones de información
+médica.
+
+Registro digital de pacientes	Creación y gestión de fichas médicas	Reemplazar métodos informales (Telegram) por un sistema seguro y
+trazable.
+
+Coordinación eficiente en emergencias	
+Dashboard y reportes	
+Facilitar la toma de decisiones en tiempo real.
+Cumplimiento normativo	Seguridad TI y auditoría	Ajustarse a la Ley 19.628 y la Ley Marco de
+Ciberseguridad.
+Reducción de errores humanos	Edición y trazabilidad de fichas	Garantizar exactitud y responsabilidad en la
+información registrada.
+Inclusión tecnológica en terreno	Diseño responsive y accesible	Asegurar uso fluido en
+móviles y tablets durante traslados.
+Sostenibilidad del sistema	Respaldo y escalabilidad	Asegurar continuidad operativa y evolución del
+sistema en el tiempo.
+
+Esta relación demuestra que cada requerimiento contribuye directamente al cumplimiento de objetivos estratégicos del negocio: seguridad, eficiencia operativa y mejora de la calidad de atención médica.
+ 
+6	Historias de Usuarios
+A continuación, se presentan las historias de usuario elaboradas a partir de los requerimientos identificados. Estas historias permiten comprender, desde la perspectiva de los distintos actores del sistema de salud, las funciones que el sistema web deberá ofrecer para mejorar la comunicación y gestión de fichas médicas en situaciones de emergencia.
+
+6.1	Historia de Usuario 1 – Creación de ficha médica en terreno
+
+Rol: Paramédico
+Necesidad: Registrar la información clínica del paciente durante el traslado en ambulancia.
+Razón: Para que el equipo médico del hospital reciba los datos antes de la llegada y pueda preparar los insumos necesarios.
+Criterios de aceptación:
+•	El sistema permite ingresar datos del paciente (nombre, RUT, edad, sexo, signos vitales).
+•	El formulario se guarda automáticamente aun sin conexión (modo offline).
+•	La información se sincroniza con el servidor una vez restablecida la conexión.
+•	El registro queda visible inmediatamente para el TENS y el médico de turno.
+
+
+6.2	Historia de Usuario 2 – Visualización de ficha médica
+
+Rol: Doctor de urgencias
+Necesidad: Consultar en tiempo real las fichas médicas creadas por el personal de ambulancia.
+Razón: Para revisar los antecedentes del paciente y anticipar su atención antes del ingreso. Criterios de aceptación:
+•	El sistema muestra una lista actualizada de fichas recibidas.
+•	El médico puede filtrar fichas por RUT, hora o prioridad.
+•	Solo los usuarios con rol “Doctor” pueden modificar diagnósticos o añadir observaciones.
+•	La ficha registra automáticamente la hora de acceso y el usuario que la visualiza.
+ 
+6.3	Historia de Usuario 3 – Gestión de usuarios y roles
+
+Rol: Administrador del sistema
+Necesidad: Crear, editar o desactivar cuentas de usuarios del sistema.
+Razón: Para mantener actualizado el registro de personal autorizado y garantizar la seguridad de los datos.
+Criterios de aceptación:
+•	El sistema permite asignar roles predefinidos (Administrador, Doctor, TENS, Paramédico).
+•	Las credenciales se envían de forma segura al correo institucional del usuario.
+•	Los usuarios inactivos no pueden iniciar sesión ni acceder a la información.
+•	Toda modificación de roles queda registrada en el historial de auditoría.
+
+
+6.4	Historia de Usuario 4 – Generación de reportes administrativos
+
+Rol: Coordinador de urgencias (Administrador o Jefe de Turno)
+Necesidad: Obtener reportes y estadísticas sobre fichas creadas, tiempo de atención y derivaciones.
+Razón: Para evaluar la eficiencia del servicio y tomar decisiones informadas en la gestión de recursos.
+Criterios de aceptación:
+•	El sistema permite seleccionar periodos de tiempo y exportar datos en formato PDF o Excel.
+•	Los reportes muestran indicadores clave: número de fichas, promedio de tiempo de atención y distribución por centro de salud.
+•	Solo los usuarios con perfil administrativo tienen acceso a esta función.
+•	Los reportes pueden visualizarse desde el dashboard principal en tiempo real.
+ 
+6.5	Historia de Usuario 5 – Seguridad y autenticación
+
+Rol: Cualquier usuario autorizado
+Necesidad: Acceder al sistema de forma segura mediante usuario y contraseña cifrada.
+Razón: Para proteger la información sensible de los pacientes y cumplir con la normativa vigente.
+Criterios de aceptación:
+•	El sistema exige autenticación mediante credenciales válidas.
+•	Se bloquea automáticamente tras tres intentos fallidos.
+•	Las contraseñas se almacenan cifradas y se pueden restablecer solo mediante correo institucional.
+•	La sesión expira tras un tiempo determinado de inactividad.
+
+
+6.6	Historia de Usuario 6 – Auditoría del sistema
+
+Rol: Administrador del sistema
+Necesidad: Supervisar las acciones realizadas por los usuarios dentro del sistema.
+Razón: Para garantizar la trazabilidad y detectar posibles accesos indebidos o errores humanos.
+Criterios de aceptación:
+•	El sistema registra cada acción (crear, editar, eliminar, visualizar) con fecha, hora y usuario.
+•	Los registros de auditoría no pueden ser alterados ni eliminados.
+•	Solo el rol de Administrador puede revisar el historial completo.
+•	Los eventos críticos generan alertas automáticas para revisión.
+
+
+Estas historias reflejan las necesidades específicas de cada perfil involucrado en el proceso de atención médica y sirven como base para priorizar las funcionalidades clave del proyecto. Además, promueven el desarrollo centrado en el usuario, la seguridad de los datos y la eficiencia operativa del sistema de salud regional.
+ 
+7	Metodologías de TI
+7.1	Alternativas
+
+En la actualidad, existen diversas metodologías de desarrollo de software que permiten estructurar los procesos de trabajo, optimizar recursos y mejorar la comunicación entre los integrantes del equipo. Para este proyecto, orientado al diseño de una aplicación web de gestión médica, se analizan tres metodologías ampliamente utilizadas: Scrum, Kanban y Cascada.
+
+
+METODOLOGIA	DESCRIPCION	VENTAJAS
+
+
+
+SCRUM	
+Metodología ágil basada en ciclos cortos de trabajo llamados sprints, con roles definidos y reuniones periódicas para revisar avances.	-	Fomenta la colaboración entre el equipo y el cliente.
+-	Permite entregar resultados funcionales de forma temprana.
+-	Facilita la adaptación a cambios durante el desarrollo.
+-	Promueve la mejora
+continua.
+
+
+KANBAN	Metodología visual que organiza tareas mediante tableros con columnas (Por hacer, En proceso, Hecho). Se enfoca en el flujo constante
+de trabajo.	-	Fácil de implementar.
+-	Permite visualizar el progreso y evitar sobrecarga de tareas.
+-	Ideal para mantenimiento y soporte continuo.
+
+
+CASCADA	Modelo lineal y secuencial donde cada fase (análisis, diseño, desarrollo, pruebas, implementación) debe completarse antes de pasar a
+la siguiente.	-	Ideal para proyectos con requisitos estables.
+-	Permite una documentación exhaustiva y control estricto de etapas.
+ 
+7.2	Selección de metodología
+Tras analizar las características y el contexto del proyecto, se selecciona la metodología Scrum
+como la más adecuada para el desarrollo del sistema web de gestión médica.
+Justificación:
+•	Adaptabilidad al contexto real:
+•	En el ámbito sanitario, las necesidades pueden cambiar rápidamente debido a nuevos protocolos o actualizaciones normativas. Scrum permite adaptar el desarrollo de manera ágil ante cambios en los requerimientos funcionales o técnicos.
+•	Enfoque	colaborativo:
+La metodología fomenta el trabajo conjunto entre los desarrolladores, diseñadores y la contraparte del sistema de salud, lo que mejora la comunicación y asegura que el producto responda realmente a las expectativas del usuario final.
+•	Entregas incrementales:
+•	Al trabajar en sprints, el sistema puede liberarse por módulos (por ejemplo: autenticación, fichas médicas, dashboard, auditoría), permitiendo que cada parte sea probada, validada y mejorada de manera continua antes de avanzar.
+•	Retroalimentación constante:
+•	Las reuniones periódicas y revisiones de sprint favorecen la detección temprana de errores y la implementación de mejoras sin retrasar el cronograma general.
+•	Mayor control de calidad y trazabilidad:
+•	Scrum permite documentar avances y resultados de manera estructurada, facilitando la gestión de versiones y la auditoría técnica, elementos claves en un sistema que maneja datos sensibles de salud.
+•	Roles propuestos bajo Scrum:
+o	Product Owner: Representante del cliente o institución de salud que define las prioridades y requerimientos.
+o	Scrum Master: Encargado de facilitar la metodología, eliminar obstáculos y asegurar el cumplimiento de las prácticas ágiles.
+o	Development Team: Equipo de desarrollo responsable del diseño, programación y pruebas del sistema web.
+
+
+En conclusión, Scrum proporciona la estructura, flexibilidad y transparencia necesarias para garantizar que el proyecto avance de forma iterativa, con entregas verificables y alineadas a los objetivos estratégicos del sistema de salud regional.
+ 
+8	Seguridad TI
+8.1	Identificación de necesidades TI
+
+En un sistema que maneja información médica sensible, la seguridad tecnológica constituye un pilar central. La protección de los datos personales de los pacientes y la integridad del sistema deben cumplir con las leyes chilenas vigentes, especialmente la Ley N°19.628 sobre Protección de la Vida Privada, la Ley Marco de Ciberseguridad N°21.663 (2024) y el Decreto N°7 de 2023, que regula las normas técnicas de seguridad de la información.
+A partir de estas normativas, se identifican las siguientes necesidades de seguridad TI aplicables al proyecto:
+•	Autenticación y control de acceso:
+Implementación de un sistema de inicio de sesión con credenciales cifradas y roles de usuario definidos (Administrador, Doctor, TENS, Paramédico). Esto garantiza que cada persona acceda solo a la información que le corresponde.
+•	Cifrado de datos sensibles:
+Los datos médicos deben transmitirse bajo el protocolo HTTPS y almacenarse mediante cifrado en base de datos, evitando la exposición en texto plano.
+•	Gestión de permisos y separación de funciones:
+Cada rol debe tener niveles de acceso claramente definidos. Por ejemplo, los paramédicos pueden crear fichas, pero solo los doctores pueden agregar diagnósticos o tratamientos.
+•	Auditoría y trazabilidad:
+Registro detallado de todas las acciones realizadas por los usuarios (crear, editar, ver o eliminar información). Esto permite detectar errores, accesos indebidos o incidentes de seguridad.
+•	Copias de respaldo y recuperación ante fallas:
+Generación automática de respaldos diarios en servidores seguros o en la nube, con planes de contingencia que aseguren continuidad operativa frente a caídas del sistema.
+•	Seguridad en la base de datos:
+Uso de sistemas de gestión de bases de datos con control de integridad, cifrado nativo y autenticación por usuario. MySQL o MariaDB ofrecen mecanismos de control de acceso y replicación que fortalecen la resiliencia del sistema.
+•	Protección contra ciberamenazas:
+Implementación de firewalls, detección de intentos de intrusión y bloqueo de IPs sospechosas. Además, el sistema debe actualizarse periódicamente para mitigar vulnerabilidades.
+•	Gestión ética y privacidad del paciente:
+Establecimiento de políticas internas para el manejo responsable de los datos, capacitación del personal y acuerdos de confidencialidad entre los usuarios del sistema.
+•	Mecanismos de validación y caducidad de sesiones:
+Las sesiones de usuario deben tener un tiempo límite de inactividad, y las contraseñas deben cumplir con estándares de complejidad definidos.
+ 
+•	Monitoreo y respuesta ante incidentes:
+Incorporación de alertas y reportes automáticos frente a accesos no autorizados, errores del servidor o intentos de manipulación de datos.
+
+
+Estas medidas no solo buscan proteger el sistema desde un punto de vista técnico, sino también garantizar el cumplimiento legal y ético en el tratamiento de información confidencial, fortaleciendo la confianza entre los profesionales de salud y los pacientes.
+ 
+8.2	Impacto
+
+La seguridad informática en un entorno sanitario no se limita al ámbito técnico; también implica un compromiso ético y profesional con la vida y la privacidad de las personas.
+En este sentido, la implementación de las medidas descritas tiene un impacto ético positivo, ya que promueve la responsabilidad profesional de los equipos que desarrollan, administran y utilizan el sistema. El cumplimiento estricto de la confidencialidad médica evita el mal uso de datos sensibles, protege la dignidad de los pacientes y refuerza la confianza pública en los servicios de salud.
+Desde el punto de vista profesional, aplicar buenas prácticas de seguridad demuestra madurez técnica y respeto por las normativas nacionales. La correcta gestión de accesos, la auditoría y el cifrado de la información son aspectos que previenen incidentes legales y fortalecen la reputación institucional.
+Por otro lado, garantizar la trazabilidad de las acciones fomenta la transparencia en la atención médica, permitiendo determinar responsabilidades y detectar mejoras en los procesos clínicos. Finalmente, el desarrollo de una cultura de seguridad TI dentro de los servicios de salud contribuye a la sostenibilidad tecnológica del sistema y a la construcción de un entorno ético, responsable y centrado en las personas.
+ 
+9	Reflexión Final
+El desarrollo de este informe permitió comprender con mayor profundidad la relevancia que tiene la tecnología en la mejora de los procesos de atención médica dentro del sistema de salud regional. Analizar la problemática de comunicación entre paramédicos, TENS y doctores evidenció que la falta de herramientas digitales seguras puede afectar no solo la eficiencia del trabajo clínico, sino también la seguridad y privacidad de los pacientes.
+Durante este proceso, fue posible identificar las principales necesidades de TI, clasificar los requerimientos del sistema y priorizarlos en función de su impacto operativo y ético. Además, el análisis de metodologías y medidas de seguridad reforzó la importancia de trabajar con buenas prácticas, planificación ágil y responsabilidad profesional frente al manejo de datos sensibles.
+A nivel personal, este proyecto me permitió conectar mis conocimientos técnicos con un propósito social real: contribuir al fortalecimiento de la salud pública a través de soluciones tecnológicas confiables y humanas. Entendí que el rol del profesional en informática va más allá del código; implica empatía, compromiso y una mirada ética frente a los desafíos digitales actuales.
+La experiencia de este informe no solo fortaleció mis competencias técnicas, sino también mi conciencia sobre el impacto que puede tener una aplicación bien diseñada en la vida de las personas. En definitiva, este proceso reafirma que la tecnología, cuando se desarrolla con responsabilidad y sentido humano, puede transformar positivamente nuestro entorno y generar valor real en la comunidad.
